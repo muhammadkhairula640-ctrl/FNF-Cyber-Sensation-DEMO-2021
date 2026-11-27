@@ -28,8 +28,23 @@ jobs:
           choco install haxe --version=4.1.5 --yes --no-progress
           Import-Module "$env:ChocolateyInstall/helpers/chocolateyProfile.psm1"
           refreshenv
+
+          # Make Neko's native library directory available to Haxelib.
+          $nekoDir = Get-ChildItem "$env:ChocolateyInstall/lib/neko" -Directory |
+            Where-Object { $_.Name -like "neko-*-win64" } |
+            Select-Object -First 1
+          if (-not $nekoDir) {
+            throw "Neko installation directory was not found."
+          }
+          $env:NEKOPATH = $nekoDir.FullName
+          "NEKOPATH=$($nekoDir.FullName)" >> $env:GITHUB_ENV
+          if (-not (Test-Path "$env:NEKOPATH/std.ndll")) {
+            throw "std.ndll was not found in $env:NEKOPATH"
+          }
+
           haxe --version
           neko -version
+          haxelib version
 
       - name: Configure Haxelib
         shell: pwsh

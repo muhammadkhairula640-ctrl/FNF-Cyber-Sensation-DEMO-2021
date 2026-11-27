@@ -54,7 +54,8 @@ jobs:
       - name: Install project dependencies
         shell: pwsh
         run: |
-          haxelib install lime 7.9.0
+          haxelib install lime 8.3.2
+          haxelib set lime 8.3.2
           haxelib install openfl
           haxelib install flixel
           haxelib run lime setup flixel

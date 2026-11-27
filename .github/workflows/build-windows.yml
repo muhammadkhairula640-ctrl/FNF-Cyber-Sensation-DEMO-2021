@@ -25,7 +25,7 @@ jobs:
         shell: pwsh
         run: |
           choco install neko --version=2.3.0 --yes --no-progress
-          choco install haxe --version=4.2.5 --yes --no-progress
+          choco install haxe --version=4.3.4 --yes --no-progress
           Import-Module "$env:ChocolateyInstall/helpers/chocolateyProfile.psm1"
           refreshenv
 
@@ -86,4 +86,3 @@ jobs:
           path: export/release/windows/bin/
           if-no-files-found: error
           compression-level: 6
-
